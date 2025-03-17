@@ -37,6 +37,9 @@
 
 #define PSU1_ID 1
 #define PSU2_ID 2
+#define PSU1_TEMP_NUM 3
+#define PSU2_TEMP_NUM 3
+#define PSU_ALL_TEMP_NUM PSU1_TEMP_NUM + PSU2_TEMP_NUM
 
 #define PSU_SYSFS_PATH "/sys/devices/platform/as7535_28xb_psu/"
 #define FAN_BOARD_PATH "/sys/devices/platform/as7535_28xb_fan/"
