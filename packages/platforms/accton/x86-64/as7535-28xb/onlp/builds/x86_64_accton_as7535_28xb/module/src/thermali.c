@@ -27,8 +27,6 @@
 #include <onlp/platformi/thermali.h>
 #include "platform_lib.h"
 
-#define PSU1_MODEL_NAME_PATH "/sys/devices/platform/as7535_28xb_psu/psu1_model"
-#define PSU2_MODEL_NAME_PATH "/sys/devices/platform/as7535_28xb_psu/psu2_model"
 #define VALIDATE(_id)                           \
     do {                                        \
         if(!ONLP_OID_IS_THERMAL(_id)) {         \
@@ -116,12 +114,30 @@ static onlp_thermal_info_t tinfo[] = {
         ONLP_THERMAL_STATUS_PRESENT,
         ONLP_THERMAL_CAPS_ALL, 0, {80000, 85000, 90000}
     },
-    { }, /*psu1 temp1*/
-    { }, /*psu1 temp2*/
-    { }, /*psu1 temp3*/
-    { }, /*psu2 temp1*/
-    { }, /*psu2 temp2*/
-    { }  /*psu2 temp3*/
+    {   { ONLP_THERMAL_ID_CREATE(THERMAL_1_ON_PSU1), "PSU-1 Thermal Sensor 1", ONLP_PSU_ID_CREATE(PSU1_ID), {0} },
+        ONLP_THERMAL_STATUS_PRESENT,
+        ONLP_THERMAL_CAPS_ALL, 0, ONLP_THERMAL_THRESHOLD_INIT_DEFAULTS
+    },
+    {   { ONLP_THERMAL_ID_CREATE(THERMAL_2_ON_PSU1), "PSU-1 Thermal Sensor 2", ONLP_PSU_ID_CREATE(PSU1_ID), {0} },
+        ONLP_THERMAL_STATUS_PRESENT,
+        ONLP_THERMAL_CAPS_ALL, 0, ONLP_THERMAL_THRESHOLD_INIT_DEFAULTS
+    },
+    {   { ONLP_THERMAL_ID_CREATE(THERMAL_3_ON_PSU1), "PSU-1 Thermal Sensor 3", ONLP_PSU_ID_CREATE(PSU1_ID), {0} },
+        ONLP_THERMAL_STATUS_PRESENT,
+        ONLP_THERMAL_CAPS_ALL, 0, ONLP_THERMAL_THRESHOLD_INIT_DEFAULTS
+    },
+    {   { ONLP_THERMAL_ID_CREATE(THERMAL_1_ON_PSU2), "PSU-2 Thermal Sensor 1", ONLP_PSU_ID_CREATE(PSU2_ID), {0} },
+        ONLP_THERMAL_STATUS_PRESENT,
+        ONLP_THERMAL_CAPS_ALL, 0, ONLP_THERMAL_THRESHOLD_INIT_DEFAULTS
+    },
+    {   { ONLP_THERMAL_ID_CREATE(THERMAL_2_ON_PSU2), "PSU-2 Thermal Sensor 2", ONLP_PSU_ID_CREATE(PSU2_ID), {0} },
+        ONLP_THERMAL_STATUS_PRESENT,
+        ONLP_THERMAL_CAPS_ALL, 0, ONLP_THERMAL_THRESHOLD_INIT_DEFAULTS
+    },
+    {   { ONLP_THERMAL_ID_CREATE(THERMAL_3_ON_PSU2), "PSU-2 Thermal Sensor 3", ONLP_PSU_ID_CREATE(PSU2_ID), {0} },
+        ONLP_THERMAL_STATUS_PRESENT,
+        ONLP_THERMAL_CAPS_ALL, 0, ONLP_THERMAL_THRESHOLD_INIT_DEFAULTS
+    }
 };
 
 /* Static values for R02*/
@@ -163,76 +179,58 @@ static onlp_thermal_info_t tinfo_r02[] = {
         ONLP_THERMAL_STATUS_PRESENT,
         ONLP_THERMAL_CAPS_ALL, 0, {102000, 107000, 112000}
     },
-    { }, /*psu1 temp1*/
-    { }, /*psu1 temp2*/
-    { }, /*psu1 temp3*/
-    { }, /*psu2 temp1*/
-    { }, /*psu2 temp2*/
-    { }  /*psu2 temp3*/
-};
-
-/* Static values for PSU1 model : PS-2601-6R*/
-static onlp_thermal_info_t tinfo_psu1_model_1[] = {
     {   { ONLP_THERMAL_ID_CREATE(THERMAL_1_ON_PSU1), "PSU-1 Thermal Sensor 1", ONLP_PSU_ID_CREATE(PSU1_ID), {0} },
         ONLP_THERMAL_STATUS_PRESENT,
-        ONLP_THERMAL_CAPS_ALL, 0, {85000, 90000, 95000}
+        ONLP_THERMAL_CAPS_ALL, 0, ONLP_THERMAL_THRESHOLD_INIT_DEFAULTS
     },
     {   { ONLP_THERMAL_ID_CREATE(THERMAL_2_ON_PSU1), "PSU-1 Thermal Sensor 2", ONLP_PSU_ID_CREATE(PSU1_ID), {0} },
         ONLP_THERMAL_STATUS_PRESENT,
-        ONLP_THERMAL_CAPS_ALL, 0, {110000, 115000, 120000}
+        ONLP_THERMAL_CAPS_ALL, 0, ONLP_THERMAL_THRESHOLD_INIT_DEFAULTS
     },
     {   { ONLP_THERMAL_ID_CREATE(THERMAL_3_ON_PSU1), "PSU-1 Thermal Sensor 3", ONLP_PSU_ID_CREATE(PSU1_ID), {0} },
         ONLP_THERMAL_STATUS_PRESENT,
-        ONLP_THERMAL_CAPS_ALL, 0, {95000, 100000, 105000}
-    }
-};
-
-/* Static values for PSU1 model : DD-2601-6R*/
-static onlp_thermal_info_t tinfo_psu1_model_2[] = {
-    {   { ONLP_THERMAL_ID_CREATE(THERMAL_1_ON_PSU1), "PSU-1 Thermal Sensor 1", ONLP_PSU_ID_CREATE(PSU1_ID), {0} },
-        ONLP_THERMAL_STATUS_PRESENT,
-        ONLP_THERMAL_CAPS_ALL, 0, {80000, 103000, 105000}
+        ONLP_THERMAL_CAPS_ALL, 0, ONLP_THERMAL_THRESHOLD_INIT_DEFAULTS
     },
-    {   { ONLP_THERMAL_ID_CREATE(THERMAL_2_ON_PSU1), "PSU-1 Thermal Sensor 2", ONLP_PSU_ID_CREATE(PSU1_ID), {0} },
-        ONLP_THERMAL_STATUS_PRESENT,
-        ONLP_THERMAL_CAPS_ALL, 0, {82500, 105500, 107500}
-    },
-    {   { ONLP_THERMAL_ID_CREATE(THERMAL_3_ON_PSU1), "PSU-1 Thermal Sensor 3", ONLP_PSU_ID_CREATE(PSU1_ID), {0} },
-        ONLP_THERMAL_STATUS_PRESENT,
-        ONLP_THERMAL_CAPS_ALL, 0, {85000, 108000, 110000}
-    }
-};
-
-/* Static values for PSU2 model : PS-2601-6R*/
-static onlp_thermal_info_t tinfo_psu2_model_1[] = {
     {   { ONLP_THERMAL_ID_CREATE(THERMAL_1_ON_PSU2), "PSU-2 Thermal Sensor 1", ONLP_PSU_ID_CREATE(PSU2_ID), {0} },
         ONLP_THERMAL_STATUS_PRESENT,
-        ONLP_THERMAL_CAPS_ALL, 0, {85000, 90000, 95000}
+        ONLP_THERMAL_CAPS_ALL, 0, ONLP_THERMAL_THRESHOLD_INIT_DEFAULTS
     },
     {   { ONLP_THERMAL_ID_CREATE(THERMAL_2_ON_PSU2), "PSU-2 Thermal Sensor 2", ONLP_PSU_ID_CREATE(PSU2_ID), {0} },
         ONLP_THERMAL_STATUS_PRESENT,
-        ONLP_THERMAL_CAPS_ALL, 0, {110000, 115000, 120000}
+        ONLP_THERMAL_CAPS_ALL, 0, ONLP_THERMAL_THRESHOLD_INIT_DEFAULTS
     },
     {   { ONLP_THERMAL_ID_CREATE(THERMAL_3_ON_PSU2), "PSU-2 Thermal Sensor 3", ONLP_PSU_ID_CREATE(PSU2_ID), {0} },
         ONLP_THERMAL_STATUS_PRESENT,
-        ONLP_THERMAL_CAPS_ALL, 0, {95000, 100000, 105000}
+        ONLP_THERMAL_CAPS_ALL, 0, ONLP_THERMAL_THRESHOLD_INIT_DEFAULTS
     }
 };
 
-/* Static values for PSU2 model : DD-2601-6R*/
-static onlp_thermal_info_t tinfo_psu2_model_2[] = {
-    {   { ONLP_THERMAL_ID_CREATE(THERMAL_1_ON_PSU2), "PSU-2 Thermal Sensor 1", ONLP_PSU_ID_CREATE(PSU2_ID), {0} },
-        ONLP_THERMAL_STATUS_PRESENT,
-        ONLP_THERMAL_CAPS_ALL, 0, {80000, 103000, 105000}
-    },
-    {   { ONLP_THERMAL_ID_CREATE(THERMAL_2_ON_PSU2), "PSU-2 Thermal Sensor 2", ONLP_PSU_ID_CREATE(PSU2_ID), {0} },
-        ONLP_THERMAL_STATUS_PRESENT,
-        ONLP_THERMAL_CAPS_ALL, 0, {82500, 105500, 107500}
-    },
-    {   { ONLP_THERMAL_ID_CREATE(THERMAL_3_ON_PSU2), "PSU-2 Thermal Sensor 3", ONLP_PSU_ID_CREATE(PSU2_ID), {0} },
-        ONLP_THERMAL_STATUS_PRESENT,
-        ONLP_THERMAL_CAPS_ALL, 0, {85000, 108000, 110000}
-    }
+typedef struct threshold_t {
+	int warning;
+	int error;
+	int shutdown;
+} threshold_t;
+
+threshold_t threshold[CHASSIS_PSU_COUNT][NUM_OF_THERMAL_PER_PSU] = {
+    [PSU_TYPE_PS_2601_6R][0].warning  = 85000,
+    [PSU_TYPE_PS_2601_6R][0].error    = 90000,
+    [PSU_TYPE_PS_2601_6R][0].shutdown = 95000,
+    [PSU_TYPE_PS_2601_6R][1].warning  = 110000,
+    [PSU_TYPE_PS_2601_6R][1].error    = 115000,
+    [PSU_TYPE_PS_2601_6R][1].shutdown = 120000,
+    [PSU_TYPE_PS_2601_6R][2].warning  = 95000,
+    [PSU_TYPE_PS_2601_6R][2].error    = 100000,
+    [PSU_TYPE_PS_2601_6R][2].shutdown = 105000,
+
+    [PSU_TYPE_DD_2601_6R][0].warning  = 80000,
+    [PSU_TYPE_DD_2601_6R][0].error    = 103000,
+    [PSU_TYPE_DD_2601_6R][0].shutdown = 105000,
+    [PSU_TYPE_DD_2601_6R][1].warning  = 82500,
+    [PSU_TYPE_DD_2601_6R][1].error    = 105500,
+    [PSU_TYPE_DD_2601_6R][1].shutdown = 107500,
+    [PSU_TYPE_DD_2601_6R][2].warning  = 85000,
+    [PSU_TYPE_DD_2601_6R][2].error    = 108000,
+    [PSU_TYPE_DD_2601_6R][2].shutdown = 110000,
 };
 
 /*
@@ -261,44 +259,41 @@ onlp_thermali_info_get(onlp_oid_t id, onlp_thermal_info_t* info)
     VALIDATE(id);
     int pcb_id = 0;
 
-    char *psu1_module = NULL;
-    char *psu2_module = NULL;
-    onlp_thermal_info_t psu_info[PSU_ALL_TEMP_NUM] = {};
-
-    onlp_file_read_str(&psu1_module, PSU1_MODEL_NAME_PATH);
-    onlp_file_read_str(&psu2_module, PSU2_MODEL_NAME_PATH);
-
-    if(strcmp(psu1_module, "PS-2601-6R") == 0) {
-        memcpy(psu_info, tinfo_psu1_model_1, sizeof(tinfo_psu1_model_1));
-    } else { /*DD-2601-6R*/
-        memcpy(psu_info, tinfo_psu1_model_2, sizeof(tinfo_psu1_model_2));
-    }
-
-    if(strcmp(psu2_module, "PS-2601-6R") == 0) {
-        memcpy(psu_info + PSU1_TEMP_NUM, tinfo_psu2_model_1, sizeof(tinfo_psu2_model_1));
-    } else { /*DD-2601-6R*/
-        memcpy(psu_info + PSU1_TEMP_NUM, tinfo_psu2_model_2, sizeof(tinfo_psu2_model_2));
-    }
+    psu_type_t psu_mod_type = 0;
+    int        psu_temp_idx = 0, psu_tid_start = 0;
+    int        thermal_cnt  = 0;
 
     tid = ONLP_OID_ID_GET(id);
 
     pcb_id = get_pcb_id();
 
     if (pcb_id == 1) {
-        memcpy(&tinfo_r02[CHASSIS_THERMAL_COUNT_R02 + 1], psu_info, PSU_ALL_TEMP_NUM * sizeof(onlp_thermal_info_t));
         *info = tinfo_r02[tid];
+        thermal_cnt = CHASSIS_THERMAL_COUNT_R02;
     }
     else {
-        memcpy(&tinfo[CHASSIS_THERMAL_COUNT + 1], psu_info, PSU_ALL_TEMP_NUM * sizeof(onlp_thermal_info_t));
         *info = tinfo[tid];
+        thermal_cnt = CHASSIS_THERMAL_COUNT;
+    }
+
+    psu_tid_start = thermal_cnt + 1;
+
+    /*Assign psu temperature threshold value*/
+    if( tid >= psu_tid_start ) {
+        psu_mod_type = get_psu_type(tid, psu_tid_start, NULL, 0);
+
+        if( psu_mod_type != PSU_TYPE_UNKNOWN )
+        {
+            psu_temp_idx = ( tid - psu_tid_start ) % NUM_OF_THERMAL_PER_PSU; /*0~2*/
+            info->thresholds.warning  = threshold[psu_mod_type][psu_temp_idx].warning;
+            info->thresholds.error    = threshold[psu_mod_type][psu_temp_idx].error;
+            info->thresholds.shutdown = threshold[psu_mod_type][psu_temp_idx].shutdown;
+        }
     }
 
     if (tid == THERMAL_CPU_CORE) {
         return onlp_file_read_int_max(&info->mcelsius, cpu_coretemp_files);
     }
-
-    AIM_FREE_IF_PTR(psu1_module);
-    AIM_FREE_IF_PTR(psu2_module);
 
     if (pcb_id == 1)
         return onlp_file_read_int(&info->mcelsius, devfiles_r02__[tid]);
